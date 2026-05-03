@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Jonh Kimcheat - Full Stack Developer & Creative Technologist specializing in React, Node.js, and modern web experiences. View portfolio, skills and contact.">
+    <meta name="author" content="Jonh Kimcheat">
+    <title>Jonh Kimcheat · Full Stack Developer & Creative Technologist</title>
+    <!-- Preconnect for Google Fonts & performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tailwind CSS v3 + Basic Interactivity CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + Space Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom micro-interactions & smooth behaviour + animated blue background -->
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            position: relative;
+            background: transparent;
+            /* let the animated background show */
+        }
+        /* Animated background layer (blue-500 smooth gradient animation) */
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #3b82f6, #818cf8, #6366f1, #3b82f6);
+            background-size: 300% 300%;
+            animation: smoothBlueShift 14s ease infinite;
+            will-change: background-position;
+        }
+        /* Soft overlay to keep text readable and maintain original lightness */
+        
+        .animated-bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(248, 250, 252, 0.88);
+            /* semi-transparent slate-50 feel */
+            backdrop-filter: blur(2px);
+        }
+        
+        @keyframes smoothBlueShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', monospace;
+        }
+        
+        .hover-glow {
+            transition: all 0.25s ease-in-out;
+        }
+        
+        .hover-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .skill-pill {
+            transition: all 0.2s;
+        }
+        
+        .skill-pill:hover {
+            transform: scale(1.03);
+            background-color: #e0e7ff;
+        }
+        
+        .card-border-glow {
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+        
+        .card-border-glow:hover {
+            border-color: #818cf8;
+            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.2);
+        }
+        /* smooth background transition for interactive elements */
+        
+        a,
+        button {
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+        }
+        /* focus styles for accessibility */
+        
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #4f46e5;
+            outline-offset: 2px;
+            border-radius: 0.25rem;
+        }
+        /* skip to content link for accessibility */
+        
+        .skip-to-content {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        
+        .skip-to-content:focus {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            width: auto;
+            height: auto;
+            background: white;
+            padding: 0.75rem 1rem;
+            z-index: 100;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-weight: 500;
+            color: #4f46e5;
+        }
+        /* enhance readability of cards with slight transparency */
+        
+        .bg-white\/70,
+        .bg-white {
+            transition: background 0.2s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated smooth blue background layer (blue-500 shift) -->
+    <div class="animated-bg" aria-hidden="true"></div>
+    <div class="animated-bg-overlay" aria-hidden="true"></div>
+
+    <!-- SKIP TO MAIN CONTENT (accessibility) -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- ========== STICKY NAVIGATION ========== -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-gray-200/60 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 md:px-8 py-3 flex flex-wrap justify-between items-center">
+            <a href="#" aria-label="Home" class="text-2xl font-bold tracking-tight bg-gradient-to-r from-indigo-700 to-purple-700 bg-clip-text text-transparent font-display">Jonh Kimcheat</a>
+            <nav class="flex gap-6 text-sm font-medium" aria-label="Main navigation">
+                <a href="#about" class="hover:text-indigo-600 transition-colors">About</a>
+                <a href="#skills" class="hover:text-indigo-600 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-indigo-600 transition-colors">Work</a>
+                <a href="#contact" class="hover:text-indigo-600 transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="max-w-6xl mx-auto px-6 md:px-8 py-8 md:py-12 relative">
+
+        <!-- ========== HERO SECTION (PROFILE CARD / INTRO) ========== -->
+        <section class="flex flex-col md:flex-row gap-12 items-center mb-20 md:mb-28">
+            <!-- Avatar with fixed placeholder (UI Avatars, robust & fast) -->
+            <div class="relative shrink-0">
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden ring-4 ring-indigo-200/70 shadow-xl bg-gradient-to-br from-indigo-100 to-purple-100">
+                    <img src="IMG_6819.JPG" alt="Jonh Kimcheat profile avatar" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-3 -right-2 bg-white rounded-full p-2 shadow-md border border-gray-100">
+                    <i class="fas fa-code text-indigo-600 text-xl"></i>
+                </div>
+            </div>
+
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-meteor text-xs"></i>
+                    <span>Available for collaboration</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 font-display">
+                    Jonh Kimcheat
+                </h1>
+                <p class="text-xl md:text-2xl text-indigo-600 font-medium mt-2">Full Stack Developer · UI Engineer</p>
+                <p class="text-gray-600 max-w-xl mt-4 leading-relaxed">
+                    Building performant, human-centric web experiences with React, Node.js, and Tailwind. I turn complex ideas into elegant digital solutions.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start mt-6">
+                    <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-full font-semibold shadow-md transition-all flex items-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Get in touch
+                    </a>
+                    <button id="resumeBtn" class="border-2 border-indigo-300 text-indigo-700 hover:bg-indigo-50 px-6 py-3 rounded-full font-semibold transition-all flex items-center gap-2">
+                        <i class="fas fa-file-alt"></i> Resume
+                    </button>
+                </div>
+                <!-- Social links (realistic placeholder behaviour) -->
+                <div class="flex gap-5 justify-center md:justify-start mt-6 text-gray-600">
+                    <a href="https://github.com/jonhkimcheat" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition text-xl" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/jonh-kimcheat" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition text-xl" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://twitter.com/jonhkimcheat" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition text-xl" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://dribbble.com/jonhkimcheat" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition text-xl" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ABOUT SECTION ========== -->
+        <section id="about" class="scroll-mt-20 mb-20">
+            <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100">
+                <div class="flex items-center gap-3 mb-5">
+                    <i class="fas fa-user-astronaut text-2xl text-indigo-500"></i>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 font-display">About me</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <p class="text-gray-700 leading-relaxed">
+                        I'm a creative full-stack developer with 6+ years of experience crafting high-performance web apps. I started as a designer, which gave me an eye for pixel-perfect interfaces and intuitive UX. Currently, I help startups and enterprises build scalable
+                        frontend architectures and design systems. Passionate about modern JavaScript ecosystems and bridging design & development.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-gray-700"><i class="fas fa-map-marker-alt text-indigo-500 w-5"></i> <span>Toul TomPong, Jomka Mon, Phnom Penh</span></div>
+                        <div class="flex items-center gap-3 text-gray-700"><i class="fas fa-envelope text-indigo-500 w-5"></i> <span>kimchest11@gmail.com</span></div>
+                        <div class="flex items-center gap-3 text-gray-700"><i class="fas fa-laptop-code text-indigo-500 w-5"></i> <span>Open for freelance & full‑time roles</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SKILLS SECTION ========== -->
+        <section id="skills" class="scroll-mt-20 mb-20">
+            <div class="flex items-center gap-3 mb-6">
+                <i class="fas fa-cogs text-2xl text-indigo-500"></i>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 font-display">Tech Stack & Expertise</h2>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <span class="skill-pill bg-indigo-50 text-indigo-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm border border-indigo-100"><i class="fab fa-react mr-1"></i> React.js</span>
+                <span class="skill-pill bg-indigo-50 text-indigo-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm"><i class="fab fa-node-js mr-1"></i> Node.js</span>
+                <span class="skill-pill bg-indigo-50 text-indigo-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm"><i class="fab fa-python mr-1"></i> Python / FastAPI</span>
+                <span class="skill-pill bg-indigo-50 text-indigo-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm"><i class="fab fa-tailwind mr-1"></i> Tailwind CSS</span>
+                <span class="skill-pill bg-indigo-50 text-indigo-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm"><i class="fas fa-database mr-1"></i> PostgreSQL / MongoDB</span>
+                <span class="skill-pill bg-indigo-50 text-indigo-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm"><i class="fab fa-figma mr-1"></i> Figma / Framer</span>
+                <span class="skill-pill bg-indigo-50 text-indigo-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm"><i class="fab fa-git-alt mr-1"></i> Git & CI/CD</span>
+                <span class="skill-pill bg-indigo-50 text-indigo-800 px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm"><i class="fas fa-cloud mr-1"></i> AWS (EC2, S3)</span>
+            </div>
+        </section>
+
+        <!-- ========== PROJECTS SECTION ========== -->
+        <section id="projects" class="scroll-mt-20 mb-20">
+            <div class="flex items-center gap-3 mb-6">
+                <i class="fas fa-layer-group text-2xl text-indigo-500"></i>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 font-display">Featured Projects</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-200 card-border-glow hover-glow transition-all">
+                    <img src="https://picsum.photos/id/26/400/220" loading="lazy" alt="Nova Analytics dashboard preview with data charts" class="w-full h-44 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold text-gray-800">Nova Analytics</h3>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-1 rounded-full">React · D3</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-2">Interactive dashboard for real-time metrics, custom widgets and data visualization with live API integration.</p>
+                        <div class="flex gap-3 mt-4">
+                            <a href="#" class="project-demo-link text-indigo-600 text-sm font-medium flex items-center gap-1 hover:underline" data-project="Nova Analytics">Live demo <i class="fas fa-external-link-alt text-xs"></i></a>
+                            <a href="#" class="project-repo-link text-gray-500 text-sm font-medium flex items-center gap-1 hover:text-indigo-600" data-project="Nova Analytics">GitHub <i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-200 card-border-glow hover-glow transition-all">
+                    <img src="https://picsum.photos/id/133/400/220" loading="lazy" alt="EcoStyle sustainable fashion marketplace" class="w-full h-44 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold text-gray-800">EcoStyle Market</h3>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-1 rounded-full">Next.js · Stripe</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-2">Sustainable fashion marketplace with cart, payments, and advanced product filtering. Fully responsive PWA.</p>
+                        <div class="flex gap-3 mt-4">
+                            <a href="#" class="project-demo-link text-indigo-600 text-sm font-medium flex items-center gap-1 hover:underline" data-project="EcoStyle Market">Live demo <i class="fas fa-external-link-alt text-xs"></i></a>
+                            <a href="#" class="project-repo-link text-gray-500 text-sm font-medium flex items-center gap-1 hover:text-indigo-600" data-project="EcoStyle Market">GitHub <i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-200 card-border-glow hover-glow transition-all">
+                    <img src="https://picsum.photos/id/91/400/220" loading="lazy" alt="Lumina AI content generator interface" class="w-full h-44 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-bold text-gray-800">Lumina AI</h3>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-1 rounded-full">OpenAI · FastAPI</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-2">AI-powered content assistant that generates blog drafts, summaries, and SEO metadata with fine-tuned prompts.</p>
+                        <div class="flex gap-3 mt-4">
+                            <a href="#" class="project-demo-link text-indigo-600 text-sm font-medium flex items-center gap-1 hover:underline" data-project="Lumina AI">Live demo <i class="fas fa-external-link-alt text-xs"></i></a>
+                            <a href="#" class="project-repo-link text-gray-500 text-sm font-medium flex items-center gap-1 hover:text-indigo-600" data-project="Lumina AI">GitHub <i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT SECTION ========== -->
+        <section id="contact" class="scroll-mt-20 mb-16">
+            <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl p-6 md:p-8 shadow-sm border border-indigo-100">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-comment-dots text-indigo-500 text-xl"></i>
+                            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 font-display">Let's work together</h2>
+                        </div>
+                        <p class="text-gray-600 max-w-md">Got a project, idea or just want to say hi? I'm always open to discussing new opportunities and creative collaborations.</p>
+                        <div class="flex flex-wrap gap-5 mt-4">
+                            <div class="flex items-center gap-2 text-gray-700"><i class="fas fa-envelope text-indigo-500 w-5"></i> kimchest11@gmail.com</div>
+                            <div class="flex items-center gap-2 text-gray-700"><i class="fab fa-telegram text-indigo-500 w-5"></i> @kimjeat55</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <button id="contactBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-7 py-3 rounded-full font-medium shadow-md transition-all flex items-center gap-2">
+                            <i class="fas fa-envelope-open-text"></i> Send a message
+                        </button>
+                        <button id="quickCallBtn" class="border border-indigo-300 text-indigo-700 hover:bg-indigo-100 px-6 py-3 rounded-full font-medium transition flex items-center gap-2">
+                            <i class="fab fa-calendar-alt"></i> Quick call
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="border-t border-gray-200 bg-white/40 mt-8 py-8 relative">
+        <div class="max-w-6xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+            <p>© 2026 Jonh Kimcheat — Built with <i class="fas fa-heart text-red-400 mx-1"></i> and Tailwind CSS</p>
+            <div class="flex gap-5">
+                <a href="https://github.com/jonhkimcheat" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/jonh-kimcheat" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://twitter.com/jonhkimcheat" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600" aria-label="X/Twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://instagram.com/jonhkimcheat" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- interactive script with smooth demo feedback -->
+    <script>
+        (function() {
+            // Helper: show friendly notification (non-intrusive, using alert for simplicity but refined messages)
+            function showDemoMessage(msg) {
+                alert(msg);
+            }
+
+            // Resume button
+            const resumeBtn = document.getElementById('resumeBtn');
+            if (resumeBtn) {
+                resumeBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showDemoMessage("📄 Resume preview — Jonh Kimcheat: 6+ years in full-stack development, expertise in React, Node.js, cloud architecture. Contact for complete PDF portfolio.");
+                });
+            }
+
+            // Contact button (message)
+            const contactBtn = document.getElementById('contactBtn');
+            if (contactBtn) {
+                contactBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showDemoMessage("✨ Thanks for reaching out! ✨\nYou can email me directly at kimchest11@gmail.com or connect via LinkedIn. I'll reply within 24h.");
+                    document.getElementById('contact') ? .scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Quick Call button
+            const quickCallBtn = document.getElementById('quickCallBtn');
+            if (quickCallBtn) {
+                quickCallBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showDemoMessage("📅 Schedule a 15-min intro call: Send an email to kimchest11@gmail.com with 'Quick Call' and your timezone — I'll share a calendar link.");
+                });
+            }
+
+            // Project links: live demo & github (demo context)
+            const demoLinks = document.querySelectorAll('.project-demo-link');
+            const repoLinks = document.querySelectorAll('.project-repo-link');
+
+            function handleProjectClick(projectName, type) {
+                showDemoMessage(`🚀 "${projectName}" — ${type === 'demo' ? 'live demo' : 'repository'} is available upon request. Contact me to get full access or case study.`);
+            }
+
+            demoLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const project = link.getAttribute('data-project') || 'this project';
+                    handleProjectClick(project, 'demo');
+                });
+            });
+
+            repoLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const project = link.getAttribute('data-project') || 'project';
+                    handleProjectClick(project, 'repo');
+                });
+            });
+
+            // Smooth internal navigation for all anchor links (prevent any default issues)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                if (anchor.getAttribute('href') !== '#') {
+                    anchor.addEventListener('click', function(e) {
+                        const targetId = this.getAttribute('href');
+                        if (targetId && targetId !== '#') {
+                            const targetElement = document.querySelector(targetId);
+                            if (targetElement) {
+                                e.preventDefault();
+                                targetElement.scrollIntoView({
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }
+                    });
+                }
+            });
+
+            // Any stray # links with no proper target show subtle message
+            const emptyHashLinks = document.querySelectorAll('a[href="#"]');
+            emptyHashLinks.forEach(link => {
+                if (!link.classList.contains('project-demo-link') && !link.classList.contains('project-repo-link') && link.id !== 'resumeBtn') {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (!link.closest('.flex.gap-5') && !link.closest('footer')) {
+                            showDemoMessage("✨ More details coming soon — stay tuned for updates!");
+                        }
+                    });
+                }
+            });
+
+            // Console greeting
+            console.log("%c💙 Smooth animated blue-500 background active | Jonh Kimcheat Portfolio", "color: #3b82f6; font-size: 14px; font-weight: bold;");
+
+            // Lazy load images
+            document.querySelectorAll('img:not([loading])').forEach(img => img.setAttribute('loading', 'lazy'));
+        })();
+    </script>
+</body>
+
+</html>
